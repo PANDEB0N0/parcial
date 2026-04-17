@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcial SQL - Sistema Universitario</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f4f7f6; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        section { padding: 15px; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #3498db; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #2980b9; }
+        .result { margin-top: 10px; padding: 10px; border-left: 4px solid #3498db; background: #ebf5fb; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Gestión Universitaria</h1>
+
+    <section>
+        <h2>1. Registrar Profesor</h2>
+        <div class="form-group">
+            <label>Nombre:</label>
+            <input type="text" id="prof_name" placeholder="Ej: Sergio Reyes">
+        </div>
+        <div class="form-group">
+            <label>Título Académico:</label>
+            <input type="text" id="prof_qualification" placeholder="Ej: Ingeniero de Sistemas">
+        </div>
+        <div class="form-group">
+            <label>Estado:</label>
+            <select id="prof_status">
+                <option value="Activo">Activo</option>
+                <option value="Inactivo">Inactivo</option>
+            </select>
+        </div>
+        <button id="btnRegProfesor">Registrar Profesor</button>
+        <div id="resProfesor" class="result">Esperando acción...</div>
+    </section>
+
+    <section>
+        <h2>2. Registrar Tesis </h2>
+        <div class="form-group">
+            <label>Título de la Tesis:</label>
+            <input type="text" id="tesis_title" placeholder="Ej: Aplicación de IA en Agro">
+        </div>
+        <div class="form-group">
+            <label>Autor:</label>
+            <input type="text" id="tesis_author" placeholder="Nombre del estudiante">
+        </div>
+        <div class="form-group">
+            <label>ID Tutor Principal (De DB Académico):</label>
+            <input type="number" id="tesis_tutor" placeholder="ID del profesor">
+        </div>
+        <div class="form-group">
+            <label>ID Cotutor (Opcional):</label>
+            <input type="number" id="tesis_cotutor" placeholder="ID del cotutor">
+        </div>
+        <button id="btnRegTesis">Registrar Tesis</button>
+        <div id="resTesis" class="result">Esperando acción...</div>
+    </section>
+
+    <section>
+        <h2>3. Consultar Estado de Tesis</h2>
+        <div class="form-group">
+            <label>ID de la Tesis:</label>
+            <input type="number" id="search_tesis_id" placeholder="Ej: 1">
+        </div>
+        <button id="btnGetTesis">Consultar Estado</button>
+        <div id="resEstado" class="result">Esperando consulta...</div>
+    </section>
+</div>
+
+<script src="./js/sql.js"></script>
+</body>
+</html>
